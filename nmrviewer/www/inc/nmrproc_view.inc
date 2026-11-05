@@ -436,7 +436,8 @@ EOT;
         $ymax = $MAX;
         $UMAX = pow(10, $this->slider_factor*($SMAX-100)/99)*$IMAX;
         if ($this->SMAX>0 && $UMAX<$MAX) $ymax=$UMAX;
-        $DFYmax <- isset($this->DFYmax) ? $this->DFYmax : 5;
+        $DFYmax = isset($this->DFYmax) ? $this->DFYmax : 5;
+        $DFYmax = 0.1*($MAX/$UMAX)*$DFYmax;
         $ymin = $this->stacked==0 ? max($MIN, -$ymax/$DFYmax) : 0 ;
 
         if ($this->imgtype == 'SD')   { $terminal='png font arial 8 noenhanced'; $gridcol= '#D2D4D4'; $ext='.png'; }
@@ -480,7 +481,7 @@ EOT;
                 echo '<PRE>loading ...</PRE>';
                 return 2;
             }
-            `echo "$MIN, $MAX - $ymin, $ymax, elapsed time = $elapsed" >> $spec_log`; # for debugging
+            `echo "$MIN, $MAX -  $ymin, $ymax, elapsed time = $elapsed" >> $spec_log`; # for debugging
         }
     }
 
