@@ -19,7 +19,7 @@ dat4gp: dat4gp_1r.o
 	$(CC) $(LDFLAGS) -o $(bindir)/$(@)_1r $(@)_1r.c
 	chmod 755  $(bindir)/$(@)_1r
 
-    pack: pack_1r.o
+pack: pack_1r.o
 	$(CC) $(LDFLAGS) -o $(bindir)/$(@)_1r $(@)_1r.c
 	chmod 755  $(bindir)/$(@)_1r
 

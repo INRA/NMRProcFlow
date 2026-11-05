@@ -436,7 +436,8 @@ EOT;
         $ymax = $MAX;
         $UMAX = pow(10, $this->slider_factor*($SMAX-100)/99)*$IMAX;
         if ($this->SMAX>0 && $UMAX<$MAX) $ymax=$UMAX;
-        $ymin = $this->stacked==0 ? max($MIN, -$ymax/5) : 0 ;
+        $DFYmax <- isset($this->DFYmax) ? $this->DFYmax : 5;
+        $ymin = $this->stacked==0 ? max($MIN, -$ymax/$DFYmax) : 0 ;
 
         if ($this->imgtype == 'SD')   { $terminal='png font arial 8 noenhanced'; $gridcol= '#D2D4D4'; $ext='.png'; }
         if ($this->imgtype == 'MD')   { $terminal='png truecolor interlace noenhanced font arial 8'; $gridcol= '#D2D4D4'; $ext='.png'; }
@@ -473,11 +474,9 @@ EOT;
             $fwrite = fwrite($handle, $gnuplot);
             fclose($handle);
             $t1 = microtime(true);
-            #$status = $this->System_cmd("cat $TMP/subspec.bin | $GNUPLOT $spec_cmd",$spec_log);
             $status = $this->System_cmd("$GNUPLOT $spec_cmd",$spec_log);
             $elapsed = round(microtime(true) - $t1,3);
             if ( ! file_exists("$TMP/$spec_img") || $status != 0 ) {
-                ## echo '<PRE>'.`cat $spec_log`.'</PRE>';
                 echo '<PRE>loading ...</PRE>';
                 return 2;
             }

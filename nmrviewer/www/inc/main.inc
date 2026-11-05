@@ -82,48 +82,63 @@ EOT;
 <div ID="SPECVIEW" class="ui-noselect" style="overflow:visible;">
 <?php
 if (!$conf->error) {
-  $arr_select = array ();
-  $arr_select[]='<span id="main_select">'.DS_select_or_input('color',$color_id,$colortype,1,"spectrum_level()",1,"Color by").'</span>';
-  $arr_select[]='<span id="level_select">'.DS_select_or_input('level',$level_id,$arr_level,1,"spectrum_view()",1,"all levels").'</span>';
-  $arr_select[]='<span id="sub_level_select"></span>';
+   $arr_select = array ();
+   $arr_select[]='<span id="main_select">'.DS_select_or_input('color',$color_id,$colortype,1,"spectrum_level()",1,"Color by").'</span>';
+   $arr_select[]='<span id="level_select">'.DS_select_or_input('level',$level_id,$arr_level,1,"spectrum_view()",1,"all levels").'</span>';
+   $arr_select[]='<span id="sub_level_select"></span>';
 }
 ?>
 <table width=100% style="padding: 0px 0px 0px 0px;">
-<tr><td><img src="<?php echo $urlroot; ?>/images/img_00.gif" width=1 height=256></td>
-<td><div id="MAINSPEC" class="ui-nopad">
-<table class="ui-nopad" style="padding: 0px 0px 0px 0px;">
-<tr class="ui-nopad"><td class="ui-nopad" style="text-align:left;">
-<div id="DSPEC" class="ui-nopad" style="width:100%;">
-  <img id="spec" border=0 src="<?php echo $urlroot; ?>/images/img_00.gif" width=1044 height=10><br/>
-  <?php if ($conf->error) echo DS_PanelMsg($conf->ERRORMSG); ?>
-</div>
-</td><td class="ui-nopad" style="text-align:left; width=20px;">
-<img src="<?php echo $urlroot; ?>/images/img_00.gif" width=0 height=12>
-<div id="slider-vertical" style="height: <?php echo $conf->IMGHEIGHT-40; ?>px;"></div>
-</td></tr></table>
-<div id="verticale" style="position:absolute; display:none; top:0px; left=0px; height:232px; width:0px; font-size:1px; border-left:dotted 1px #00ff00; background-color:green; z-index:10;">
-   <img src="<?php echo $urlroot; ?>/images/img_00.gif" width=0 height=256>
-</div>
-</div></td></tr>
-<tr><td></td>
-<td>
-<table width="100%"><tr><td>
-<table align="left" style="min-width: 700px;"><tr>
-<td width="20%"><bZout>Zoom out</bZout><bZprev>Previous</bZprev></td>
-<td align="center"><div id="info" class="ui-widget"><?php if (!$conf->error) echo DS_html_elems($arr_select); ?></div></td>
-<td><input type="checkbox" id="check"><label for="check">Force the display of the legend</label></td>
-<td><input type="checkbox" name="ordplot" id="ordplot"><label for="ordplot">Reverse the plot order</label></td>
-<td width="15%"><input type="checkbox" name="stack" id="stack"><label for="stack">Stacked spectra</label></td>
-<td style="width:250px;" align="center"><div id="right" class="ui-widget">-</div></td>
-</tr></table>
-</td><td align="right"><bBefore>&#60;-</bBefore><bAfter>-&#62;</bAfter></td><td style="width:20px;">&nbsp;</td></tr></table>
-</td></tr>
-<tr><td></td><td><div id="annotation"></div></td></tr>
+	<tr>
+		<td><img src="<?php echo $urlroot; ?>/images/img_00.gif" width=1 height=256></td>
+		<td><div id="MAINSPEC" class="ui-nopad">
+			<table class="ui-nopad" style="padding: 0px 0px 0px 0px;">
+				<tr class="ui-nopad">
+					<td class="ui-nopad" style="text-align:left;">
+						<div id="DSPEC" class="ui-nopad" style="width:100%;">
+							<img id="spec" border=0 src="<?php echo $urlroot; ?>/images/img_00.gif" width=1044 height=10><br/>
+							<?php if ($conf->error) echo DS_PanelMsg($conf->ERRORMSG); ?>
+						</div>
+					</td>
+					<td class="ui-nopad" style="text-align:left; width=20px;">
+						<img src="<?php echo $urlroot; ?>/images/img_00.gif" width=0 height=12>
+						<div id="slider-vertical" style="height: <?php echo $conf->IMGHEIGHT-40; ?>px;"></div>
+					</td>
+				</tr>
+			</table>
+			<div id="verticale" style="position:absolute; display:none; top:0px; left=0px; height:232px; width:0px; font-size:1px; border-left:dotted 1px #00ff00; background-color:green; z-index:10;">
+				<img src="<?php echo $urlroot; ?>/images/img_00.gif" width=0 height=256>
+			</div>
+		</div></td>
+	</tr>
+	<tr>
+		<td></td>
+		<td>
+			<table width="100%"><tr>
+				<td><table align="left" style="min-width: 700px;"><tr>
+					<td width="20%"><bZout>Zoom out</bZout><bZprev>Previous</bZprev></td>
+					<td align="center"><div id="info" class="ui-widget"><?php if (!$conf->error) echo DS_html_elems($arr_select); ?></div></td>
+					<td><input type="checkbox" id="check"><label for="check">Force the display of the legend</label></td>
+					<td><input type="checkbox" name="ordplot" id="ordplot"><label for="ordplot">Reverse the plot order</label></td>
+					<td width="15%"><input type="checkbox" name="stack" id="stack"><label for="stack">Stacked spectra</label></td>
+					<td style="width:250px;" align="center"><div id="right" class="ui-widget">-</div></td>
+				</tr></table></td>
+				<td align="right"><bBefore>&#60;-</bBefore><bAfter>-&#62;</bAfter></td><td style="width:20px;">&nbsp;</td>
+			</tr></table>
+		</td>
+	</tr>
+	<tr>
+		<td></td>
+		<td><div id="annotation"></div></td>
+	</tr>
 </table>
+
 <div id="waitdiv" style="display: none">
-<table border=0 align=center><tr><td><img src="<?php echo $urlroot; ?>/images/loading.gif"></td><td width=20></td><td><font size=+1> please wait .... </font></td></tr></table>
+	<table border=0 align=center><tr><td><img src="<?php echo $urlroot; ?>/images/loading.gif"></td><td width=20></td><td><font size=+1> please wait .... </font></td></tr></table>
 </div>
+
 <div id="selppm" name="selppm" style="display:none;"></div>
+
 <script language=JavaScript type="text/javascript">
    var Spectrum = new ObjImage();
        Spectrum.itype = 'MD'; // Medium Definition

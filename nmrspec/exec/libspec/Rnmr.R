@@ -56,6 +56,7 @@ Spec1rProcpar <- list (
     PDATA_DIR='pdata/1',       # subdirectory containing the 1r file (bruker's format only)
     CLEANUP_OUTPUT=TRUE,       # Clean up the final output objet
     CPREGEX='(^CP\\.|^CP$|\\.CP$)',  # Regex for CP pulses
+    JEOLPULSE='(proton.jxp|single_pulse.jxp)', # Regex for Jeol pulses
 
 ### PRE-PROCESSING - 1r
     ZF1R=FALSE,                # "ZeroFilling" on the 1r spectrum
@@ -1454,7 +1455,7 @@ Spec1rProcpar <- list (
    pulse1 <- length(grep(spec$param$CPREGEX, toupper(spec$acq$PULSE)))>0
    pulse2 <- length(grep("CPMG", toupper(spec$acq$PULSE)))>0
    pulse3 <- length(grep("NOESY", toupper(spec$acq$PULSE)))>0
-   pulse4 <- length(grep("(proton.jxp|single_pulse.jxp)", tolower(spec$acq$PULSE)))>0
+   pulse4 <- length(grep(spec$param$JEOLPULSE, tolower(spec$acq$PULSE)))>0
    pulse5 <- length(grep("ZGPR", toupper(spec$acq$PULSE)))>0
    if (! spec$param$TSP && (pulse0 || pulse1 || pulse2 || pulse3 || pulse4 || pulse5)) {
        if (!pulse0) {
@@ -1485,7 +1486,8 @@ Spec1rProcpar <- list (
        if (spec$param$DEBUG) .v("\n\t%d: KSTART = %1.2f , KSTOP = %1.2f, nloop = %d", 
                                 0, spec$param$KSTART, spec$param$KSTOP, nloop, logfile=spec$param$LOGFILE)
        phc0 <- best[["minimum"]]
-       L <- .checkPhc(spec, c(phc0,0), 0)
+       L2 <- .checkPhc(spec, c(phc0,0), 0)
+       if (L2$crit[CritID] < crit0[CritID]) { L <- L2; crit0 <- L2$crit }
    }
 
    # Ajust phc0 based on TSP peak if present
@@ -1618,7 +1620,7 @@ Spec1rProcpar <- list (
    pulse1 <- length(grep(spec$param$CPREGEX, toupper(spec$acq$PULSE)))>0
    pulse2 <- length(grep("CPMG", toupper(spec$acq$PULSE)))>0
    pulse3 <- length(grep("NOESY", toupper(spec$acq$PULSE)))>0
-   pulse4 <- length(grep("(proton.jxp|single_pulse.jxp)", tolower(spec$acq$PULSE)))>0
+   pulse4 <- length(grep(spec$param$JEOLPULSE, tolower(spec$acq$PULSE)))>0
    pulse5 <- length(grep("ZGPR", toupper(spec$acq$PULSE)))>0
    if (pulse0 || pulse1 || pulse2 || pulse3 || pulse4 || pulse5) {
        if (!pulse0) {
@@ -1644,7 +1646,7 @@ Spec1rProcpar <- list (
            nloop <- nloop + 1
            if (pulse4 && abs(best$par[1])<9.425 && abs(best$par[2])<3.14) break
            if (!pulse4 && abs(best$par[1])<9.425 && abs(best$par[2])<1.571) break
-           phc <- c( runif(1,0,3.14), runif(1,-0.7854,0.7854) )
+           phc <- c( stats::runif(1,0,3.14), stats::runif(1,-0.7854,0.7854) )
        }
        if (spec$param$DEBUG) .v("\n\t%d: KSTART = %1.2f , KSTOP = %1.2f, nloop = %d", 
                                  0, spec$param$KSTART, spec$param$KSTOP, nloop, logfile=spec$param$LOGFILE)

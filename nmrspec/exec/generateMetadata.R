@@ -175,10 +175,10 @@ generate_Metadata_Bruker_1r <- function(RAWDIR, procParams)
    LIST <- as.data.frame(t(simplify2array(strsplit(LIST,'/'))))
 
    # Check if we have a Bruker directory structure
-   nDir <- dim(simplify2array(strsplit(RAWPATH,'/')))[1]
+   nDir <- nrow(simplify2array(strsplit(RAWPATH,'/')))
    LIST <- LIST[, c(-1:-nDir)]
-   nc <- dim(LIST)[2]
-   nr <- dim(LIST)[1]
+   nc <- ncol(LIST)
+   nr <- nrow(LIST)
    if (nc<5) {
       LIST <- cbind(LIST[,1],LIST)
    }
@@ -191,7 +191,7 @@ generate_Metadata_Bruker_1r <- function(RAWDIR, procParams)
    if (length(L)>1) {
       LIST <- LIST[ LIST[,4]==L[1], ]
    }
-   nr <- dim(LIST)[1]
+   nr <- nrow(LIST)
 
    NBF1 <- length(levels(as.factor(LIST[,1])))
    NBF2 <- length(levels(as.factor(LIST[,2])))
@@ -204,11 +204,11 @@ generate_Metadata_Bruker_1r <- function(RAWDIR, procParams)
       }
       LIST <- LIST2
    }
-   nr <- dim(LIST)[1]
+   nr <- nrow(LIST)
    MS <- as.matrix(LIST)
 
    if( !is.null(SL)) { LIST2 <- cbind(SL[c(1: dim(LIST)[1])], LIST); } else { LIST2 <- LIST; }
-   nc <- dim(LIST2)[2]
+   nc <- ncol(LIST2)
    rawdir <- cbind( sapply(1:nr, function(x){ do.call( paste, c( RAWPATH, as.list(LIST2[x,c(1:(nc-3))]), sep="/")) }), MS[, 2], MS[, 4] )
 
    if (length(levels(LIST[,1]))==nr) {
